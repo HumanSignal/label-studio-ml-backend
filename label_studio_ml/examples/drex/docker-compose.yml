@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  drex:
+    container_name: drex
+    image: heartexlabs/label-studio-ml-backend:drex-master
+    init: true
+    build:
+      context: .
+      args:
+        TEST_ENV: ${TEST_ENV}
+    environment:
+      # DREX_API_KEY: your Drex API key, created under API Keys at https://console.nace.ai/dashboard
+      - DREX_API_KEY=${DREX_API_KEY}
+      # DREX_MODEL: the Drex model to ask. Defaults to drex-latest.
+      - DREX_MODEL=${DREX_MODEL:-drex-latest}
+      # DREX_INSTRUCTIONS: the question asked about each task's text, for example "What is this support ticket about?"
+      - DREX_INSTRUCTIONS=${DREX_INSTRUCTIONS:-Which label fits this text?}
+      # DREX_THRESHOLD: for choice="multiple" only, the probability at which a label is predicted
+      - DREX_THRESHOLD=${DREX_THRESHOLD:-0.5}
+      # DREX_CONCURRENCY: how many tasks are sent to Drex at once
+      - DREX_CONCURRENCY=${DREX_CONCURRENCY:-8}
+      # specify these parameters if you want to use basic auth for the model server
+      - BASIC_AUTH_USER=
+      - BASIC_AUTH_PASS=
+      # set the log level for the model server
+      - LOG_LEVEL=DEBUG
+      # specify the number of workers and threads for the model server
+      - WORKERS=1
+      - THREADS=8
+      # specify the model directory (likely you don't need to change this)
+      - MODEL_DIR=/data/models
+    ports:
+      - "9090:9090"
+    volumes:
+      - "./data/server:/data"
