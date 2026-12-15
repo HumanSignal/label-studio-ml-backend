@@ -1,5 +1,7 @@
 - backend_dir_name: bert_classifier
   backend_tag_prefix: bertclass-
+- backend_dir_name: drex
+  backend_tag_prefix: drex-
 - backend_dir_name: easyocr
   backend_tag_prefix: easyocr-
 - backend_dir_name: flair
