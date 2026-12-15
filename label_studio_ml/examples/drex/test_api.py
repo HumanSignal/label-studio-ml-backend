@@ -119,3 +119,12 @@ def test_client_header(client, drex):
     predict(client, SINGLE_CONFIG, ['It arrived.'])
     assert requests[0].headers['X-Nace-Client'] == f'label-studio-drex/{model.VERSION}'
     assert f'label-studio-drex/{model.VERSION}' in requests[0].headers['User-Agent']
+
+
+def test_docker_compose_passes_every_setting_model_reads():
+    # Each NACE_/DREX_ setting model.py reads must reach the container, or the Docker path silently fails
+    import os, re
+    here = os.path.dirname(__file__)
+    read = set(re.findall(r"os\.getenv\('((?:NACE|DREX)_\w+)'", open(os.path.join(here, 'model.py')).read()))
+    passed = set(re.findall(r'^\s*- (\w+)=', open(os.path.join(here, 'docker-compose.yml')).read(), re.M))
+    assert read and read <= passed, read - passed

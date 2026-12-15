@@ -10,8 +10,8 @@ services:
       args:
         TEST_ENV: ${TEST_ENV}
     environment:
-      # DREX_API_KEY: your Drex API key, created under API Keys at https://console.nace.ai/dashboard
-      - DREX_API_KEY=${DREX_API_KEY}
+      # NACE_API_KEY: your Drex API key, created under API Keys at https://console.nace.ai/dashboard
+      - NACE_API_KEY=${NACE_API_KEY}
       # DREX_MODEL: the Drex model to ask. Defaults to drex-latest.
       - DREX_MODEL=${DREX_MODEL:-drex-latest}
       # DREX_INSTRUCTIONS: the question asked about each task's text, for example "What is this support ticket about?"

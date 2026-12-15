@@ -87,7 +87,7 @@ NACE_API_KEY=<your key> label-studio-ml start ./drex
 | `DREX_INSTRUCTIONS` | `Which label fits this text?` | The question asked about each task's text. A specific question, such as `What is this support ticket about?`, works better. |
 | `DREX_MODEL` | `drex-latest` | The Drex model to use. |
 | `DREX_THRESHOLD` | `0.5` | For `choice="multiple"` only: the probability at which a label is predicted. |
-| `DREX_CONCURRENCY` | `8` | How many tasks are sent to Drex at once. A free account allows 8 requests in flight, a paid one 16. Rate-limited requests are retried after the wait Drex asks for. |
+| `DREX_CONCURRENCY` | `8` | How many tasks are sent to Drex at once. Keep it at or below your account's in-flight limit ([Drex limits](https://console.nace.ai/docs/drex/reference/limits)). Rate-limited requests are retried after the wait Drex asks for. |
 
 A task whose request fails gets no prediction, and the error is logged.
 

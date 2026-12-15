@@ -26,11 +26,13 @@ class DrexClassifier(LabelStudioMLBase):
     DREX_INSTRUCTIONS = os.getenv('DREX_INSTRUCTIONS', 'Which label fits this text?')
     # Multi-label only: a label is predicted when Drex's probability for it is at least this
     DREX_THRESHOLD = float(os.getenv('DREX_THRESHOLD', 0.5))
-    # A free Drex account allows 8 requests in flight, a paid one 16
+    # Keep at or below your account's in-flight limit: https://console.nace.ai/docs/drex/reference/limits
     DREX_CONCURRENCY = int(os.getenv('DREX_CONCURRENCY', 8))
 
     def setup(self):
         self.set('model_version', f'{self.__class__.__name__}-v{VERSION}')
+        if not self.NACE_API_KEY:
+            logger.warning('NACE_API_KEY is not set, so every task will get no prediction')
 
     def get_client(self) -> NaceClient:
         global _client
