@@ -57,7 +57,7 @@ def drex():
     def handler(request):
         requests.append(request)
         status, answers = replies.pop(0)
-        return httpx.Response(status, json={'model': 'drex-max-v1.2', 'answers': answers,
+        return httpx.Response(status, json={'model': 'drex-max-v2', 'answers': answers,
                                             'usage': {'input_tokens': 100, 'output_tokens': 10}})
 
     sdk = functools.partial(model.NaceClient, transport=httpx.MockTransport(handler))
