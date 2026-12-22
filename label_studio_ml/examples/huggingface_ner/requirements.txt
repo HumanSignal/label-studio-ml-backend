@@ -1,4 +1,4 @@
-transformers==5.10.1
+transformers==5.25.0
 datasets>=4.0
 accelerate>=1.10
 
