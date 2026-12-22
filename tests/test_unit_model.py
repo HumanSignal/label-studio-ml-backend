@@ -67,6 +67,11 @@ def test_preload_task_data_complex_structure(mock_get_local_path, mock_file, mod
     print(result)
 
 
+def test_set_extra_params_object(model):
+    model.set_extra_params({"batch_size": 16})
+    assert model.extra_params == {"batch_size": 16}
+
+
 @patch("label_studio_ml.model.LabelStudio")
 def test_label_studio_client_initialized_and_cached(mock_label_studio, model):
     client_instance = MagicMock()
