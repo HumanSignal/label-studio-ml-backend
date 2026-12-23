@@ -439,6 +439,14 @@ class LabelStudioMLBase(ABC):
                     # model has the same lower name
                     elif ls_label.lower() in model_labels_lower:
                         label_map[ls_label.lower()] = ls_label
+                    # aliased label: `ls_label` is the alias, the model may use the `value` instead.
+                    # Results still use the alias, and matches found by other rules take priority
+                    else:
+                        value = label_tag.attr.get("value", "")
+                        if value in model_labels:
+                            label_map.setdefault(value, ls_label)
+                        elif value.lower() in model_labels_lower:
+                            label_map.setdefault(value.lower(), ls_label)
 
         logger.debug(f"Model Labels <=> Label Studio Labels:\n{label_map}")
         return label_map
