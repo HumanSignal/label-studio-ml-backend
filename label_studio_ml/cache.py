@@ -2,7 +2,6 @@ import os
 import sqlite3
 from abc import ABC, abstractmethod
 from threading import Lock
-from functools import lru_cache
 
 
 class BaseCache(ABC):
@@ -63,7 +62,6 @@ class SqliteCache(BaseCache):
                 );
             ''')
 
-    @lru_cache(maxsize=100)
     def __getitem__(self, project_id_key):
         project_id, key = project_id_key
         with self.lock, sqlite3.connect(self.db_name) as conn:
@@ -84,7 +82,6 @@ class SqliteCache(BaseCache):
             cursor = conn.cursor()
             cursor.execute('REPLACE INTO cache (project_id, key, value) VALUES (?, ?, ?);',
                            (project_id, key, value))
-        self.__getitem__.cache_clear()
 
     def __delitem__(self, project_id_key):
         project_id, key = project_id_key
@@ -92,7 +89,6 @@ class SqliteCache(BaseCache):
             cursor = conn.cursor()
             cursor.execute('DELETE FROM cache WHERE project_id = ? AND key = ?;',
                            (project_id, key))
-        self.__getitem__.cache_clear()
 
     def __contains__(self, project_id_key):
         project_id, key = project_id_key

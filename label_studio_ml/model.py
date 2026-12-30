@@ -133,6 +133,8 @@ class LabelStudioMLBase(ABC):
             extra_params: Extra parameters to set.
 
         """
+        if not isinstance(extra_params, str):
+            extra_params = json.dumps(extra_params)
         self.set('extra_params', extra_params)
 
     @property
