@@ -119,6 +119,39 @@ from label_studio_ml.model import LabelStudioMLBase
                 'truck': 'Car'
             }
         ),
+        # Test case 8: Labels with aliases match model names by `value`, results use the alias
+        (
+            """<View>
+                <Image name="image" value="$image"/>
+                <PolygonLabels name="label" toName="image">
+                    <Label value="plane" alias="Airplane"/>
+                    <Label value="Car" alias="Vehicle"/>
+                    <Label value="boat"/>
+                </PolygonLabels>
+            </View>""",
+            ['plane', 'car', 'boat'],
+            "label",
+            {
+                'plane': 'Airplane',
+                'car': 'Vehicle',
+                'boat': 'boat'
+            }
+        ),
+        # Test case 9: an alias match takes priority over another label's `value` match
+        (
+            """<View>
+                <Image name="image" value="$image"/>
+                <RectangleLabels name="label" toName="image">
+                    <Label value="auto" alias="car"/>
+                    <Label value="car" alias="toy"/>
+                </RectangleLabels>
+            </View>""",
+            ['car'],
+            "label",
+            {
+                'car': 'car'
+            }
+        ),
     ]
 )
 def test_build_label_map(label_config, model_names, tag_name, expected):
